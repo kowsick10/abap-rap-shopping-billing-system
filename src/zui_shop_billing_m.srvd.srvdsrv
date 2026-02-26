@@ -1,0 +1,5 @@
+@EndUserText.label: 'Shopping Service'
+define service ZUI_SHOP_BILLING_M {
+  expose ZC_SHOP_BHDR_M as BillHeader;
+  expose ZC_SHOP_BITM_M as BillItem;
+}

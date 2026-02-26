@@ -1,0 +1,50 @@
+managed implementation in class zbp_i_shop_bhdr_m unique;
+strict ( 2 );
+
+define behavior for ZI_SHOP_BHDR_M alias BillHeader   // Ensure 'alias BillHeader' is here
+persistent table zshop_bhdr_m
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+  association _Items { create; }
+
+  field ( readonly : update ) bill_id;
+  field ( readonly ) total_amount;
+
+  mapping for zshop_bhdr_m
+  {
+    bill_id = bill_id;
+    customer_id = customer_id;
+    bill_date = bill_date;
+    total_amount = total_amount;
+    currency = currency;
+  }
+}
+
+define behavior for ZI_SHOP_BITM_M alias BillItem    // Ensure 'alias BillItem' is here
+persistent table zshop_bitm_m
+lock dependent by _Header
+authorization dependent by _Header
+{
+  update;
+  delete;
+  association _Header;
+
+  field ( readonly ) bill_id;
+  field ( readonly : update ) item_no;
+
+  determination calculateTotalAmount on modify { create; field quantity, price; }
+
+  mapping for zshop_bitm_m
+  {
+    bill_id = bill_id;
+    item_no = item_no;
+    product_id = product_id;
+    quantity = quantity;
+    price = price;
+    currency = currency;
+  }
+}

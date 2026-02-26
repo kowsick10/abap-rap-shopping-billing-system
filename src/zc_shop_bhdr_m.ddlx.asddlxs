@@ -1,0 +1,57 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Bill',
+    typeNamePlural: 'Bills',
+    title: { type: #STANDARD, value: 'bill_id' },
+    description: { value: 'customer_id' }
+  }
+}
+annotate view ZC_SHOP_BHDR_M with
+{
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      type: #COLLECTION,
+      label: 'Bill General Information',
+      position: 10
+    },
+    {
+      id: 'BillDetail',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Details',
+      parentId: 'GeneralInfo',
+      position: 10
+    },
+    {
+      id: 'ItemsList',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Purchase Items',
+      position: 20,
+      targetElement: '_Items'
+    }
+  ]
+
+  @UI: { lineItem:       [{ position: 10, label: 'Bill Number' }],
+         identification: [{ position: 10, label: 'Bill Number' }],
+         selectionField: [{ position: 10 }] }
+  bill_id;
+
+  @UI: { lineItem:       [{ position: 20, label: 'Customer ID' }],
+         identification: [{ position: 20, label: 'Customer ID' }],
+         selectionField: [{ position: 20 }] }
+  customer_id;
+
+  @UI: { lineItem:       [{ position: 30, label: 'Date' }],
+         identification: [{ position: 30, label: 'Date' }] }
+  bill_date;
+
+  @UI: { lineItem:       [{ position: 40, label: 'Total Amount' }],
+         identification: [{ position: 40, label: 'Total Amount' }] }
+  total_amount;
+
+  @UI.hidden: true
+  currency;
+}
